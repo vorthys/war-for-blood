@@ -86,6 +86,8 @@
     ".plan",
     ".risk",
     ".cls",
+    ".mate",
+    ".roster__foot",
     ".roles-note",
     ".role",
     ".old__cta",
