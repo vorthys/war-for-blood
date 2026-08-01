@@ -819,9 +819,10 @@ main {
   transform: rotate(45deg);
   box-shadow: 0 0 12px var(--ember-lt);
 }
+/* В разметке 4 копии набора, поэтому шаг цикла — четверть дорожки. */
 @keyframes run {
   to {
-    transform: translateX(-50%);
+    transform: translateX(-25%);
   }
 }
 
