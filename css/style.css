@@ -212,17 +212,65 @@ body.is-locked {
     filter: drop-shadow(0 0 34px rgba(255, 139, 61, 0.95));
   }
 }
-.gate__title {
-  width: 100%;
-  max-width: 520px;
-  margin: 0 auto;
-  filter: invert(1) sepia(1) saturate(3) hue-rotate(-18deg) brightness(1.15)
-    drop-shadow(0 2px 10px rgba(0, 0, 0, 0.9));
+.gate__hi {
+  font-size: 14px;
+  letter-spacing: 0.46em;
+  text-transform: uppercase;
+  color: var(--blood-lt);
+}
+.gate__h {
+  margin-top: 6px;
+  font-size: clamp(28px, 8vw, 64px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  background: linear-gradient(
+    180deg,
+    #fff5e2 0%,
+    var(--gold-lt) 36%,
+    var(--gold) 58%,
+    var(--ember) 84%,
+    var(--blood) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 3px 22px rgba(216, 89, 30, 0.5))
+    drop-shadow(0 2px 3px rgba(0, 0, 0, 0.9));
+}
+.gate__ru {
+  font-size: clamp(14px, 2.4vw, 20px);
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--txt-dim);
+}
+.gate__rule {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin: 18px 0 14px;
+}
+.gate__rule i {
+  width: min(26%, 150px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-dk));
+}
+.gate__rule i:last-child {
+  background: linear-gradient(90deg, var(--gold-dk), transparent);
+}
+.gate__rule b {
+  width: 8px;
+  height: 8px;
+  background: var(--ember);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px var(--ember);
 }
 .gate__note {
-  margin: 6px 0 26px;
-  font-size: 15px;
-  letter-spacing: 0.42em;
+  margin: 0 0 26px;
+  font-size: 14px;
+  letter-spacing: 0.3em;
   text-transform: uppercase;
   color: var(--gold);
   opacity: 0.9;
