@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>War for Blood — WPvP гильдия Орды | Ascension · Волджин</title>
+    <meta
+      name="description"
+      content="War for Blood — World PvP гильдия Орды на Ascension, реалм Волджин (Conquest of Azeroth). 21 новый класс, совместные БГ и арены, живой Discord. Ждём весь олд состав."
+    />
+    <meta name="author" content="Shidomo" />
+    <meta
+      name="keywords"
+      content="War for Blood, WFB, WoW Ascension, Волджин, Voljin, Conquest of Azeroth, CoA, world pvp, wpvp, гильдия, Орда, Horde, 21 класс, бг, арена, олд состав"
+    />
+    <meta name="theme-color" content="#0a0605" />
+
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="War for Blood — WPvP гильдия Орды | Ascension · Волджин"
+    />
+    <meta
+      property="og:description"
+      content="Орда против Альянса на реалме Волджин. 21 новый класс, совместные БГ, живой Discord. Ждём весь олд состав."
+    />
+    <meta property="og:image" content="./images/bg-still.jpg" />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link type="image/x-icon" href="./images/favicon.ico" rel="shortcut icon" />
+    <link type="image/x-icon" href="./images/favicon.ico" rel="icon" />
+  </head>
+
+  <body>
+    <!-- ══════════ ВОРОТА ══════════ -->
+    <div class="gate" id="gate">
+      <div class="gate__embers"></div>
+      <div class="gate__panel">
+        <span class="gate__corner gate__corner--tl"></span>
+        <span class="gate__corner gate__corner--tr"></span>
+        <span class="gate__corner gate__corner--bl"></span>
+        <span class="gate__corner gate__corner--br"></span>
+
+        <img
+          class="gate__sigil"
+          src="./images/logo-en.png"
+          alt="War for Blood"
+        />
+        <img
+          class="gate__title"
+          src="./images/enter-title.png"
+          alt="Добро пожаловать на сайт WPvP гильдии «Война ради крови»"
+        />
+        <p class="gate__note">Орда · World PvP · Ascension Волджин</p>
+        <button class="btn btn--gate" id="gateBtn" type="button">
+          <span>Продолжить</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ══════════ ФОН ══════════ -->
+    <div class="stage" aria-hidden="true">
+      <div class="stage__gif"></div>
+      <div class="stage__veil"></div>
+      <canvas class="stage__sparks" id="sparks"></canvas>
+    </div>
+
+    <!-- ══════════ ШАПКА ══════════ -->
+    <header class="hdr" id="hdr">
+      <div class="hdr__embers" aria-hidden="true"></div>
+      <nav class="hdr__nav">
+        <a href="#top" class="brand">
+          <img src="./images/logo-en.png" alt="War for Blood" />
+          <span class="brand__txt">
+            <b>War for Blood</b>
+            <i>WPvP · Орда · Волджин</i>
+          </span>
+        </a>
+
+        <button
+          class="burger"
+          id="burger"
+          type="button"
+          aria-label="Меню"
+          aria-expanded="false"
+        >
+          <span></span><span></span><span></span>
+        </button>
+
+        <ul class="menu" id="menu">
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#war">Орда vs Альянс</a></li>
+          <li><a href="#realm">Волджин</a></li>
+          <li><a href="#classes">21 класс</a></li>
+          <li><a href="#activity">Активности</a></li>
+          <li><a href="#oldschool">Олд состав</a></li>
+          <li><a href="#join" class="menu__cta">Вступить</a></li>
+        </ul>
+
+        <div class="socials">
+          <a
+            href="https://discord.gg/rxbsSjx6t"
+            class="socials__ic"
+            target="_blank"
+            rel="noopener"
+            aria-label="Discord"
+          >
+            <img src="./images/discord.svg" alt="Discord" />
+          </a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="top">
+      <!-- ══════════ ГЕРОЙ ══════════ -->
+      <section class="hero">
+        <div class="hero__inner">
+          <p class="hero__kicker">
+            <span class="tick"></span>
+            World PvP гильдия · За Орду
+            <span class="tick"></span>
+          </p>
+
+          <h1 class="hero__title">War&nbsp;for&nbsp;Blood</h1>
+          <p class="hero__ru">«Война ради крови»</p>
+
+          <div class="hero__rule"><i></i><b></b><i></i></div>
+
+          <p class="hero__lead">
+            Мы залетаем на <b>Ascension</b>, реалм
+            <b>Волджин</b>&nbsp;— <b>Conquest&nbsp;of&nbsp;Azeroth</b>.<br />
+            21 новый класс, открытый мир, вечная война с Альянсом.<br />
+            <span class="hero__call">Ждём весь олд состав.</span>
+          </p>
+
+          <div class="hero__btns">
+            <button class="btn btn--blood" data-modal="join" type="button">
+              <span>Вступить</span>
+            </button>
+            <a class="btn btn--ghost" href="#about"><span>О нас</span></a>
+          </div>
+
+          <ul class="hero__stats">
+            <li><b>Волджин</b><i>реалм</i></li>
+            <li><b>Орда</b><i>фракция</i></li>
+            <li><b>21</b><i>новый класс</i></li>
+            <li><b>Сбор</b><i>статус</i></li>
+          </ul>
+        </div>
+
+        <a class="hero__scroll" href="#about" aria-label="Вниз">
+          <span></span>
+        </a>
+      </section>
+
+      <!-- ══════════ О НАС ══════════ -->
+      <section class="sec" id="about">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Кто мы</p>
+            <h2 class="sec__title">О гильдии</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <div class="about">
+            <article class="panel about__text">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+
+              <p>
+                <b>War for Blood</b> — гильдия, которая живёт открытым миром.
+                Не рейд-логи, не циферки в дамаг-метре, а трупы Альянса на
+                дорогах, забитые тракты, вырезанные лагеря и вой сирены над их
+                столицами.
+              </p>
+              <p>
+                Мы собирались на Sirus, дрались за Оргриммар, ходили пачками по
+                спорным зонам и держали свои территории. Теперь мы
+                <b>переезжаем на Ascension, реалм Волджин</b> — в
+                <b>Conquest of Azeroth</b>, где 21 полностью новый класс и 70
+                специализаций перекроили всю мету с нуля. Гайдов нет, готовых
+                билдов нет, у всех равный старт. Для world&nbsp;pvp это лучший
+                момент за годы.
+              </p>
+              <p>
+                Мы не только про ганк. Ходим на БГ полным составом, катаем
+                арены, собираем группы в Mythic+ и рейды, разбираем бои в
+                голосовом. Discord живой каждый день — там сбор, там мемы, там
+                планирование вылазок.
+              </p>
+              <p class="about__hl">
+                Знамя то же. Фракция та же. Кровь та же.
+                <b>Ждём весь олд состав.</b>
+              </p>
+            </article>
+
+            <aside class="panel about__card">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+
+              <img
+                class="about__sigil"
+                src="./images/logo-en.png"
+                alt="Эмблема War for Blood"
+              />
+              <dl class="spec">
+                <div><dt>Проект</dt><dd>Ascension</dd></div>
+                <div><dt>Реалм</dt><dd class="horde">Волджин</dd></div>
+                <div><dt>Режим</dt><dd>Conquest of Azeroth</dd></div>
+                <div><dt>Фракция</dt><dd class="horde">Орда</dd></div>
+                <div><dt>Профиль</dt><dd>World PvP</dd></div>
+                <div><dt>Классов</dt><dd>21</dd></div>
+                <div><dt>Язык</dt><dd>Русский</dd></div>
+                <div><dt>Голос</dt><dd>Discord</dd></div>
+                <div><dt>Статус</dt><dd class="live">Идёт сбор</dd></div>
+              </dl>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ ОРДА ПРОТИВ АЛЬЯНСА ══════════ -->
+      <section class="war" id="war">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Вечный конфликт</p>
+            <h2 class="sec__title">Орда против Альянса</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <div class="vs">
+            <div class="side side--horde">
+              <div class="side__glow"></div>
+              <svg
+                class="sigil sigil--horde"
+                viewBox="0 0 120 124"
+                aria-hidden="true"
+              >
+                <path
+                  class="sigil__blade"
+                  d="M60 3 L74 44 L67 79 L60 121 L53 79 L46 44 Z"
+                />
+                <path
+                  class="sigil__tusk"
+                  d="M41 23 C16 33 3 57 11 82 C17 101 34 110 43 103 C30 98 21 85 23 68 C25 49 34 36 41 23 Z"
+                />
+                <path
+                  class="sigil__tusk"
+                  d="M79 23 C104 33 117 57 109 82 C103 101 86 110 77 103 C90 98 99 85 97 68 C95 49 86 36 79 23 Z"
+                />
+              </svg>
+              <h3>Орда</h3>
+              <p class="side__cry">Лок'тар огар!</p>
+              <p class="side__txt">
+                Наша сторона. Оргриммар за спиной, топор в руках. Мы не просим
+                перемирия и не даём его.
+              </p>
+              <span class="side__tag">Мы здесь</span>
+            </div>
+
+            <div class="vs__mid">
+              <span class="vs__x">VS</span>
+              <i class="vs__line"></i>
+            </div>
+
+            <div class="side side--ally">
+              <div class="side__glow"></div>
+              <svg
+                class="sigil sigil--ally"
+                viewBox="0 0 120 124"
+                aria-hidden="true"
+              >
+                <path
+                  d="M60 4 L106 22 V64 C106 92 84 110 60 120 C36 110 14 92 14 64 V22 Z"
+                />
+                <path
+                  class="sigil__in"
+                  d="M60 26 L86 36 V64 C86 82 74 94 60 100 C46 94 34 82 34 64 V36 Z"
+                />
+              </svg>
+              <h3>Альянс</h3>
+              <p class="side__cry">Цель</p>
+              <p class="side__txt">
+                Синие плащи на наших дорогах. Каждый их рейд-лидер должен знать
+                наше имя и маршрут до кладбища.
+              </p>
+              <span class="side__tag side__tag--ally">Враг</span>
+            </div>
+          </div>
+
+          <p class="war__foot">
+            Тельдрассил горел. Война не закончилась — она просто сменила
+            сервер.
+          </p>
+        </div>
+      </section>
+
+      <!-- ══════════ РЕАЛМ ВОЛДЖИН ══════════ -->
+      <section class="sec sec--alt" id="realm">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Куда мы идём</p>
+            <h2 class="sec__title">Ascension · Волджин</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <p class="sec__lead">
+            <b>Conquest of Azeroth</b> — реалм Волджин, стартовал
+            <b>3 июля 2026</b>. Это не привычный ваниль-клон и не классическая
+            Ascension без классов: здесь <b>21 полностью новый класс</b>,
+            написанный под лор Азерота, с уникальными механиками, своими
+            заклинаниями, визуалом и древами талантов в стиле Dragonflight.
+          </p>
+
+          <div class="grid grid--3">
+            <article class="panel tile">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <span class="tile__n">01</span>
+              <h3>21 новый класс</h3>
+              <p>
+                Ни одного классического класса. Некроманты, пироманты, жнецы,
+                хрономанты, тинкеры — всё написано с нуля под лор, со своими
+                механиками и визуалом.
+              </p>
+            </article>
+
+            <article class="panel tile">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <span class="tile__n">02</span>
+              <h3>70 специализаций</h3>
+              <p>
+                По 3+ спека на класс и новая роль <b>поддержки</b> вдобавок к
+                танку, хилу и дд. Состав пачки на БГ строится совсем иначе, чем
+                ты привык.
+              </p>
+            </article>
+
+            <article class="panel tile">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <span class="tile__n">03</span>
+              <h3>Древа талантов</h3>
+              <p>
+                Полноценные древа в стиле Dragonflight. Билд под ганк, билд под
+                БГ, билд под арену — переключаешься под задачу, а не живёшь с
+                одним на всё.
+              </p>
+            </article>
+
+            <article class="panel tile">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <span class="tile__n">04</span>
+              <h3>Expanded Azeroth</h3>
+              <p>
+                Новые зоны и квесты, Mythic+ подземелья, вознесённые рейды,
+                Manastorm — контента хватает и между замесами.
+              </p>
+            </article>
+
+            <article class="panel tile">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <span class="tile__n">05</span>
+              <h3>Hybrid Risk PvP/PvE</h3>
+              <p>
+                Режим, где открытый мир реально опасен. Ровно то, ради чего
+                существует WPvP-гильдия — и ровно то, где мы сильнее всего.
+              </p>
+            </article>
+
+            <article class="panel tile">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <span class="tile__n">06</span>
+              <h3>Prestige и профессии</h3>
+              <p>
+                Режим престижа для тех, кому мало одного прохождения, плюс
+                новые профессии — рубка леса и деревообработка.
+              </p>
+            </article>
+          </div>
+
+          <div class="panel plan">
+            <span class="c c--tl"></span><span class="c c--tr"></span>
+            <span class="c c--bl"></span><span class="c c--br"></span>
+            <h3 class="plan__h">План залёта</h3>
+            <ol class="plan__list">
+              <li>
+                <b>Сбор</b>
+                <span>Собираем олд состав и новых в Discord.</span>
+              </li>
+              <li>
+                <b>Классы</b>
+                <span>Разбираем 21 класс и делим роли под пачку.</span>
+              </li>
+              <li>
+                <b>Старт</b>
+                <span>Заходим одной волной на Волджин, качаемся кучей.</span>
+              </li>
+              <li>
+                <b>Война</b>
+                <span>Выходим в мир, на БГ и на арены.</span>
+              </li>
+            </ol>
+            <p class="plan__note">
+              Все детали, время сбора и роли — в Discord.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ 21 КЛАСС ══════════ -->
+      <section class="sec" id="classes">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Conquest of Azeroth</p>
+            <h2 class="sec__title">21 новый класс</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <p class="sec__lead">
+            Полный список классов реалма Волджин. У каждого — свои механики,
+            свои заклинания и минимум три специализации. Мету никто ещё не
+            нашёл: разбираем и тестим вместе, в голосовом.
+          </p>
+
+          <ul class="classes">
+            <li class="cls"><b>Necromancer</b><i>Некромант</i></li>
+            <li class="cls"><b>Pyromancer</b><i>Пиромант</i></li>
+            <li class="cls"><b>Cultist</b><i>Культист</i></li>
+            <li class="cls"><b>Starcaller</b><i>Звездозов</i></li>
+            <li class="cls"><b>Sun Cleric</b><i>Жрец Солнца</i></li>
+            <li class="cls"><b>Tinker</b><i>Механик</i></li>
+            <li class="cls"><b>Runemaster</b><i>Мастер рун</i></li>
+            <li class="cls"><b>Primalist</b><i>Прималист</i></li>
+            <li class="cls"><b>Reaper</b><i>Жнец</i></li>
+            <li class="cls"><b>Venomancer</b><i>Веномант</i></li>
+            <li class="cls"><b>Chronomancer</b><i>Хрономант</i></li>
+            <li class="cls"><b>Bloodmage</b><i>Маг крови</i></li>
+            <li class="cls"><b>Guardian</b><i>Страж</i></li>
+            <li class="cls"><b>Stormbringer</b><i>Несущий бурю</i></li>
+            <li class="cls"><b>Felsworn</b><i>Присягнувший Скверне</i></li>
+            <li class="cls"><b>Barbarian</b><i>Варвар</i></li>
+            <li class="cls"><b>Witch Doctor</b><i>Знахарь</i></li>
+            <li class="cls"><b>Witch Hunter</b><i>Охотник на ведьм</i></li>
+            <li class="cls"><b>Knight of Xoroth</b><i>Рыцарь Ксорота</i></li>
+            <li class="cls"><b>Templar</b><i>Тамплиер</i></li>
+            <li class="cls"><b>Ranger</b><i>Следопыт</i></li>
+          </ul>
+
+          <div class="panel roles-note">
+            <span class="c c--tl"></span><span class="c c--br"></span>
+            <p>
+              <b>70 специализаций</b> на 21 класс, включая новую роль
+              <b>поддержки</b>. Не знаешь, за кого играть — приходи в Discord,
+              подберём под твой стиль и под нужды пачки.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ АКТИВНОСТИ ══════════ -->
+      <section class="sec sec--alt" id="activity">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Что мы делаем</p>
+            <h2 class="sec__title">Активности гильдии</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <div class="grid grid--3">
+            <article class="panel card">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <h3 class="card__h">World PvP</h3>
+              <ul class="list">
+                <li>Ежедневные сражения в открытом мире</li>
+                <li>Защита Оргриммара и наших территорий</li>
+                <li>Рейды на города Альянса</li>
+                <li>Вылазки небольшими отрядами</li>
+                <li>Контроль спорных зон и трактов</li>
+                <li>Ганк, контр-ганк и зачистка входов в данжи</li>
+                <li>Охота за головами</li>
+                <li>Разведка и наводка на цели</li>
+              </ul>
+            </article>
+
+            <article class="panel card">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <h3 class="card__h">Совместные БГ</h3>
+              <ul class="list">
+                <li>Ходим на БГ полным гильдейским составом</li>
+                <li>Заходим синхронно, одной пачкой</li>
+                <li>Роли и цели раздаются заранее</li>
+                <li>Связь голосом весь бой</li>
+                <li>Разбор ошибок после катки</li>
+                <li>Совместные арены 2х2 и 3х3</li>
+                <li>Буст согильдейцев на арене</li>
+                <li>Рейтинговые вечера по расписанию</li>
+              </ul>
+            </article>
+
+            <article class="panel card">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <h3 class="card__h">PvE и прокачка</h3>
+              <ul class="list">
+                <li>Качаемся кучей с самого старта</li>
+                <li>Совместные подземелья</li>
+                <li>Группы в Mythic+</li>
+                <li>Вознесённые рейды</li>
+                <li>Помощь с профессиями и шмотом</li>
+                <li>Высокий средний уровень экипировки</li>
+                <li>Разбор билдов и древ талантов</li>
+                <li>Обучение навыкам ведения боя</li>
+              </ul>
+            </article>
+          </div>
+
+          <div class="grid grid--2 grid--gap">
+            <article class="panel card">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <h3 class="card__h">Живой Discord</h3>
+              <ul class="list">
+                <li>Голосовые каналы активны каждый день</li>
+                <li>Сбор на замесы и БГ прямо в голосе</li>
+                <li>Отдельные каналы под классы и билды</li>
+                <li>Анонсы вылазок и ивентов заранее</li>
+                <li>Каналы под скрины, клипы и мемы</li>
+                <li>Помощь новичкам по игре и по реалму</li>
+                <li>Обсуждение меты и патчей CoA</li>
+                <li>Общение и вне игры тоже</li>
+              </ul>
+            </article>
+
+            <article class="panel card card--req">
+              <span class="c c--tl"></span><span class="c c--tr"></span>
+              <span class="c c--bl"></span><span class="c c--br"></span>
+              <h3 class="card__h">Внутри гильдии</h3>
+              <ul class="list">
+                <li>Гибкая система званий</li>
+                <li>Награды за активность</li>
+                <li>Творческое комьюнити</li>
+                <li>Гильдейские ивенты и конкурсы</li>
+                <li>Своя гильдейская накидка</li>
+                <li>Помощь золотом и расходниками на старте</li>
+                <li>Адекватное руководство без токсика</li>
+                <li>Место в пачке для каждого активного</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ ТРЕБОВАНИЯ ══════════ -->
+      <section class="sec" id="req">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Что мы просим</p>
+            <h2 class="sec__title">Требования</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <div class="grid grid--3">
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Активность</h4>
+              <p>Быть на сражениях и выходить с пачкой, а не сам по себе.</p>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Discord</h4>
+              <p>Обязателен. Голос — основной инструмент боя.</p>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Накидка</h4>
+              <p>Ношение гильдейской накидки. Нас должны узнавать.</p>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Залёт на Волджин</h4>
+              <p>Ворваться на реалм вместе со всеми, одной волной.</p>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Дружелюбность</h4>
+              <p>К товарищам по оружию — без токсика внутри гильдии.</p>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Голова</h4>
+              <p>Слушать калл в бою и учиться. Опыт придёт, желание — нет.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ ОЛД СОСТАВ ══════════ -->
+      <section class="old" id="oldschool">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Общий сбор</p>
+            <h2 class="sec__title">Ждём весь олд состав</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <p class="sec__lead">
+            Если ты бился с нами раньше — этот блок для тебя. Ник помним, счёт
+            помним, место в пачке держим. Заходи в Discord и отмечайся, разберём
+            классы и заберём Волджин вместе.
+          </p>
+
+          <div class="grid grid--roles">
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Танки</h4>
+              <p>Держат размен и заходят первыми.</p>
+              <span class="role__slot">Набор открыт</span>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Хилы</h4>
+              <p>Без них пачка не живёт дольше минуты.</p>
+              <span class="role__slot">Набор открыт</span>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Поддержка</h4>
+              <p>Новая роль CoA. Усиливает пачку и ломает чужую.</p>
+              <span class="role__slot">Набор открыт</span>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Мили ДД</h4>
+              <p>Врываются, режут хилов, ломают строй.</p>
+              <span class="role__slot">Набор открыт</span>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Рендж ДД</h4>
+              <p>Давят с дистанции и добивают бегущих.</p>
+              <span class="role__slot">Набор открыт</span>
+            </div>
+            <div class="panel role">
+              <span class="c c--tl"></span><span class="c c--br"></span>
+              <h4>Офицеры</h4>
+              <p>Собирают состав и ведут бой голосом.</p>
+              <span class="role__slot">По отбору</span>
+            </div>
+          </div>
+
+          <div class="old__cta">
+            <a
+              class="btn btn--blood"
+              href="https://discord.gg/rxbsSjx6t"
+              target="_blank"
+              rel="noopener"
+              ><span>Отметиться в Discord</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ ВИДЕО ══════════ -->
+      <section class="sec sec--alt" id="video">
+        <div class="wrap">
+          <header class="sec__head">
+            <p class="sec__kick">Как это выглядит</p>
+            <h2 class="sec__title">Гильдия в деле</h2>
+            <div class="orn"><i></i><span></span><i></i></div>
+          </header>
+
+          <div class="panel vid">
+            <span class="c c--tl"></span><span class="c c--tr"></span>
+            <span class="c c--bl"></span><span class="c c--br"></span>
+            <div class="vid__frame">
+              <iframe
+                src="https://www.youtube.com/embed/6NricWfhc8A"
+                title="War for Blood"
+                loading="lazy"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                allowfullscreen
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ══════════ ВСТУПИТЬ ══════════ -->
+      <section class="join" id="join">
+        <div class="wrap">
+          <div class="panel join__panel">
+            <span class="c c--tl"></span><span class="c c--tr"></span>
+            <span class="c c--bl"></span><span class="c c--br"></span>
+
+            <img
+              class="join__sigil"
+              src="./images/logo-en.png"
+              alt="War for Blood"
+            />
+            <h2 class="join__h">Вступить в War for Blood</h2>
+            <p class="join__p">
+              Набор открыт. Опыт важен, но желание драться важнее. Приходи в
+              Discord — там сбор, разбор классов, роли и дата залёта на Волджин.
+            </p>
+
+            <div class="join__btns">
+              <a
+                class="btn btn--dis"
+                href="https://discord.gg/rxbsSjx6t"
+                target="_blank"
+                rel="noopener"
+              >
+                <img src="./images/discord.svg" alt="" aria-hidden="true" />
+                <span>Вступить в Discord</span>
+              </a>
+            </div>
+
+            <p class="join__cry">Лок'тар огар! — Победа или смерть.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ══════════ ПОДВАЛ ══════════ -->
+    <footer class="ftr">
+      <div class="ftr__embers" aria-hidden="true"></div>
+      <div class="wrap ftr__in">
+        <a href="#top" class="brand brand--ftr">
+          <img src="./images/logo-en.png" alt="War for Blood" />
+          <span class="brand__txt">
+            <b>War for Blood</b>
+            <i>WPvP гильдия · Орда · Волджин</i>
+          </span>
+        </a>
+
+        <ul class="ftr__nav">
+          <li><a href="#about">О нас</a></li>
+          <li><a href="#war">Орда vs Альянс</a></li>
+          <li><a href="#realm">Волджин</a></li>
+          <li><a href="#classes">21 класс</a></li>
+          <li><a href="#activity">Активности</a></li>
+          <li><a href="#join">Вступить</a></li>
+        </ul>
+
+        <div class="socials socials--ftr">
+          <a
+            href="https://discord.gg/rxbsSjx6t"
+            class="socials__ic"
+            target="_blank"
+            rel="noopener"
+            aria-label="Discord"
+            ><img src="./images/discord.svg" alt="Discord"
+          /></a>
+        </div>
+      </div>
+      <p class="ftr__cr">
+        © War for Blood · сайт: Shidomo · не аффилирован с Blizzard
+        Entertainment и Project Ascension
+      </p>
+    </footer>
+
+    <!-- ══════════ МОДАЛКА ══════════ -->
+    <div class="mdl" id="mdl" hidden>
+      <div class="mdl__bg" data-close></div>
+      <div class="mdl__box panel" role="dialog" aria-modal="true">
+        <span class="c c--tl"></span><span class="c c--tr"></span>
+        <span class="c c--bl"></span><span class="c c--br"></span>
+        <button class="mdl__x" type="button" data-close aria-label="Закрыть">
+          ✕
+        </button>
+        <div class="mdl__body" id="mdlBody"></div>
+      </div>
+    </div>
+
+    <script src="./js/main.js"></script>
+  </body>
+</html>
