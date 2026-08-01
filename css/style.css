@@ -915,69 +915,87 @@ main {
 .take__sub b {
   color: var(--gold-lt);
 }
+/* Четыре опоры на общей направляющей: линия проходит через
+   центры номеров, сами номера её «прорезают» своим фоном. */
 .take__pts {
+  --n-size: 42px;
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-  margin-top: 30px;
-  text-align: left;
+  /* minmax(0,…): иначе треки не сжимаются ниже min-content
+     и длинные подписи распирают сетку на узких экранах. */
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 52px;
+  text-align: center;
+}
+/* Номера начинаются от самого верха .take__pts, поэтому линия
+   ложится ровно на половину высоты кружка (--n-size / 2). */
+.take__pts::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--n-size) / 2);
+  left: 8%;
+  right: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--gold-dk) 12%,
+    var(--ember) 50%,
+    var(--gold-dk) 88%,
+    transparent
+  );
 }
 .take__pts li {
   position: relative;
-  padding: 14px 16px 12px 20px;
-  background: rgba(0, 0, 0, 0.42);
-  border: 1px solid var(--line);
-  border-left: 2px solid var(--ember);
-  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease),
-    box-shadow 0.3s var(--ease);
+  padding: 0 10px;
 }
-.take__pts li:hover {
+.take__n {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: var(--n-size);
+  height: var(--n-size);
+  margin: 0 auto 12px;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold-lt);
+  background: #0c0706;
+  border: 1px solid var(--ember);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px #0c0706, 0 0 18px rgba(216, 89, 30, 0.45);
+  transition: color 0.3s var(--ease), background 0.3s var(--ease),
+    box-shadow 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.take__pts li:hover .take__n {
+  color: #fff;
+  background: var(--blood);
   transform: translateY(-3px);
-  border-color: var(--line-hot);
-  border-left-color: var(--gold-lt);
-  box-shadow: 0 0 24px rgba(216, 89, 30, 0.25);
+  box-shadow: 0 0 0 6px #0c0706, 0 0 26px rgba(255, 139, 61, 0.75);
 }
 .take__pts b {
   display: block;
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold-lt);
   line-height: 1.2;
+  transition: color 0.3s var(--ease);
+}
+.take__pts li:hover b {
+  color: #fff;
 }
 .take__pts i {
   display: block;
   font-style: normal;
   font-size: 15px;
   color: var(--txt-dim);
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
-.take__stamp {
-  display: inline-block;
-  margin-top: 30px;
-  padding: 12px 40px;
-  font-size: clamp(20px, 3vw, 30px);
-  font-weight: 700;
-  letter-spacing: 0.42em;
-  text-indent: 0.42em;
-  text-transform: uppercase;
-  color: #fff;
-  border: 2px solid var(--ember);
-  border-radius: 16px 0 16px 0;
-  background: rgba(139, 22, 22, 0.4);
-  box-shadow: 0 0 34px rgba(216, 89, 30, 0.45),
-    0 0 40px rgba(0, 0, 0, 0.6) inset;
-  transform: rotate(-2deg);
-  animation: stamp 3s ease-in-out infinite;
-}
-@keyframes stamp {
-  50% {
-    box-shadow: 0 0 52px rgba(255, 139, 61, 0.75),
-      0 0 40px rgba(0, 0, 0, 0.6) inset;
-  }
-}
 
 /* ═══════════ СЕКЦИИ ═══════════ */
 .sec,
@@ -1526,6 +1544,89 @@ main {
   box-shadow: 0 0 12px var(--gold-lt);
 }
 
+/* ═══════════ ХАЙ РИСК ═══════════ */
+.risk {
+  margin-top: 26px;
+  border-color: var(--line-hot);
+}
+.risk__head {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.risk__tag {
+  padding: 6px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #fff;
+  background: var(--blood);
+  border-radius: 8px 0 8px 0;
+  box-shadow: 0 0 18px rgba(192, 57, 43, 0.6);
+}
+.risk__h {
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-lt);
+}
+.risk__lead {
+  max-width: 760px;
+  margin: 0 auto 26px;
+  text-align: center;
+  color: var(--txt-dim);
+}
+.risk__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+}
+.risk__col {
+  padding: 20px 22px 16px;
+  background: rgba(0, 0, 0, 0.42);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--gold-dk);
+}
+.risk__col--bad {
+  border-top-color: var(--blood-lt);
+}
+.risk__col--good {
+  border-top-color: #7fd67f;
+}
+.risk__col h4 {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+.risk__col--bad h4 {
+  color: var(--blood-lt);
+}
+.risk__col--good h4 {
+  color: #7fd67f;
+}
+.risk__col--bad .list li::before {
+  background: var(--blood-lt);
+  box-shadow: 0 0 8px var(--blood-lt);
+}
+.risk__col--good .list li::before {
+  background: #7fd67f;
+  box-shadow: 0 0 8px #7fd67f;
+}
+.risk__note {
+  margin-top: 22px;
+  padding-top: 18px;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--txt-dim);
+}
+
 /* ═══════════ ПЛАН ═══════════ */
 .plan {
   margin-top: 26px;
@@ -1925,7 +2026,8 @@ main {
   .about,
   .grid--3,
   .grid--2,
-  .grid--roles {
+  .grid--roles,
+  .risk__grid {
     grid-template-columns: 1fr;
   }
   .classes {
@@ -1970,9 +2072,30 @@ main {
   .take__in {
     padding: 40px 22px 34px;
   }
+  /* В два ряда направляющая уже не соединяет номера — убираем. */
   .take__pts {
-    grid-template-columns: 1fr;
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 26px 12px;
+    padding-top: 6px;
+  }
+  /* Прописные с разрядкой не влезают в узкую колонку —
+     "КОМЬЮНИТИ" одним словом шире трека. */
+  .take__pts b {
+    font-size: 15px;
+    letter-spacing: 0.04em;
+  }
+  .take__pts i {
+    font-size: 13px;
+  }
+  .take__pts b,
+  .take__pts i {
+    overflow-wrap: break-word;
+  }
+  .take__pts::before {
+    display: none;
+  }
+  .take__pts li {
+    padding-top: 0;
   }
   .ftr__in {
     flex-direction: column;

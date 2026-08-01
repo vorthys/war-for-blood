@@ -84,6 +84,7 @@
     ".tile",
     ".card",
     ".plan",
+    ".risk",
     ".cls",
     ".roles-note",
     ".role",
