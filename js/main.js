@@ -74,6 +74,7 @@
 
   /* ───────── Появление блоков ───────── */
   const revealSel = [
+    ".take__in",
     ".sec__head",
     ".about > *",
     ".side",
@@ -118,8 +119,8 @@
 
   const CONTENT = {
     join: `
-      <h3>Вступить в гильдию</h3>
-      <p class="mdl__sub">War for Blood · Орда · Волджин</p>
+      <h3>Го залетим</h3>
+      <p class="mdl__sub">War for Blood снова работает · Орда · Волджин</p>
       <p style="text-align:center;color:var(--txt-dim);margin-bottom:20px">
         Что мы просим от бойца:
       </p>
@@ -133,7 +134,7 @@
       </ul>
       <div class="mdl__btns">
         <a class="btn btn--dis" href="https://discord.gg/rxbsSjx6t" target="_blank" rel="noopener">
-          <img src="./images/discord.svg" alt="" aria-hidden="true"><span>Вступить в Discord</span>
+          <img src="./images/discord.svg" alt="" aria-hidden="true"><span>Работаем · Discord</span>
         </a>
       </div>`,
   };
