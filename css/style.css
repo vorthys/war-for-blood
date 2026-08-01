@@ -1258,6 +1258,31 @@ main {
   box-shadow: 0 0 12px var(--fel);
 }
 
+.lore__banner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto 34px;
+  padding: 10px;
+  background: rgba(4, 10, 6, 0.7);
+  border: 1px solid rgba(74, 222, 128, 0.28);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.8) inset,
+    0 0 46px rgba(74, 222, 128, 0.18), 0 20px 46px rgba(0, 0, 0, 0.6);
+}
+.lore__video {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #000;
+}
+.lore__banner figcaption {
+  margin-top: 8px;
+  text-align: center;
+  font-size: 13px;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  color: rgba(74, 222, 128, 0.75);
+}
+
 .lore__body {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -1357,6 +1382,10 @@ main {
   font-size: 20px;
   letter-spacing: 0.06em;
   color: #b9d8c4;
+}
+.lore__foot b {
+  color: var(--fel);
+  text-shadow: 0 0 22px rgba(74, 222, 128, 0.55);
 }
 
 /* ═══════════ ОРДА vs АЛЬЯНС ═══════════ */

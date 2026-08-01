@@ -86,6 +86,7 @@
     ".plan",
     ".risk",
     ".cls",
+    ".lore__banner",
     ".lore__step",
     ".lore__foot",
     ".roles-note",
