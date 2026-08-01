@@ -33,6 +33,17 @@
     document.addEventListener("keydown", gateKeys);
   }
 
+  /* ───────── Видео ─────────
+     Атрибут autoplay настройку "меньше движения" не спрашивает,
+     поэтому глушим руками и оставляем постер-кадр. */
+  if (reduced) {
+    $$("video").forEach((v) => {
+      v.autoplay = false;
+      v.removeAttribute("autoplay");
+      v.pause();
+    });
+  }
+
   /* ───────── Шапка ───────── */
   const hdr = $("#hdr");
   const onScroll = () => {
@@ -86,7 +97,7 @@
     ".plan",
     ".risk",
     ".cls",
-    ".lore__banner",
+    ".lore__banners",
     ".lore__step",
     ".lore__foot",
     ".roles-note",
