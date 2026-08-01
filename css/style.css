@@ -1627,23 +1627,19 @@ main {
 }
 
 /* ═══════════ АДАПТИВ ═══════════ */
-@media (max-width: 1080px) {
+/* Меню уезжает в бургер раньше, чем ломается сетка:
+   7 пунктов перестают влезать в шапку около 1250px. */
+@media (max-width: 1300px) {
   .menu {
     gap: 0;
   }
   .menu a {
-    padding: 8px 10px;
+    padding: 8px 9px;
     font-size: 15px;
-  }
-  .brand__txt b {
-    font-size: 19px;
   }
 }
 
-@media (max-width: 940px) {
-  body {
-    font-size: 17px;
-  }
+@media (max-width: 1250px) {
   .burger {
     display: flex;
   }
@@ -1679,9 +1675,21 @@ main {
     font-size: 19px;
     border-bottom: 1px solid rgba(200, 170, 110, 0.12);
   }
+  .menu a::after {
+    display: none;
+  }
   .menu__cta {
     margin: 14px 0 0;
     text-align: center;
+  }
+}
+
+@media (max-width: 940px) {
+  body {
+    font-size: 17px;
+  }
+  .brand__txt b {
+    font-size: 19px;
   }
 
   .about,
